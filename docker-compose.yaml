@@ -1,0 +1,40 @@
+services:
+  # Django App
+  backends:
+    container_name: aplicacion
+    build: .
+    command: uvicorn core.asgi:application --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - .:/app
+    ports:
+      - 8000:8000
+    depends_on:
+      - aplicacion_redis
+
+
+
+
+    # Redis
+  aplicacion_redis:
+    image: redis
+    container_name: aplicacion_redis
+    ports:
+      - 6379:6379
+
+
+  django_db:
+    image: postgres
+    container_name: postgresqlinv
+    restart: always
+    environment:
+     POSTGRES_DB: inventario_db
+     POSTGRES_USER: django
+     POSTGRES_PASSWORD: postgres
+    ports:
+     - 5432:5432
+    volumes:
+     - .dbdata:/var/lib/postgresql/data   
+
+
+
+
